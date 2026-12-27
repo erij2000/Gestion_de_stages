@@ -1,0 +1,8 @@
+digraph C { rankdir=LR; nodesep=0.22; ranksep=1.6; splines=true; fontname="Helvetica"; 
+node [shape=record,style=filled,fillcolor="#EAF1F8",color="#14213D",fontname="Helvetica",fontsize=13,height=0.45]; edge [arrowhead=vee,color="#33415C"];
+subgraph cluster_w {label="controller.web (SSR)"; color="#8895A8"; EncadrantController; AdminEntrepriseController; AdminStageController; AdminController; AdminEtudiantController; AdminEnseignantController; WebExceptionHandler [label="«ControllerAdvice»\nWebExceptionHandler",fillcolor="#FBF3E2"];}
+subgraph cluster_s {label="service"; color="#8895A8"; SuiviService; EntrepriseService; StageService; EtudiantService; EnseignantService; CompteService; FichierService;}
+subgraph cluster_a {label="controller.api (REST)"; color="#8895A8"; MonStageApiController; EntrepriseApiController; StageApiController; ProfilApiController; ConnexionApiController; FichierController; ApiExceptionHandler [label="«RestControllerAdvice»\nApiExceptionHandler",fillcolor="#FBF3E2"];}
+EncadrantController->SuiviService; AdminEntrepriseController->EntrepriseService; AdminStageController->StageService; AdminController->StageService; AdminEtudiantController->{EtudiantService EnseignantService}; AdminEnseignantController->EnseignantService;
+edge [dir=back,arrowtail=vee]; {SuiviService StageService}->MonStageApiController; EntrepriseService->EntrepriseApiController; StageService->StageApiController; EtudiantService->ProfilApiController; CompteService->ConnexionApiController; FichierService->FichierController;
+edge [style=invis]; WebExceptionHandler->FichierService; EnseignantService->ApiExceptionHandler;}

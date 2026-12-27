@@ -1,0 +1,10 @@
+digraph P { rankdir=TB; nodesep=0.5; ranksep=0.65; fontname="Helvetica"; compound=true;
+node [shape=tab,style=filled,fillcolor="#EAF1F8",color="#14213D",fontname="Helvetica",fontsize=13,margin="0.25,0.14"]; edge [style=dashed,arrowhead=vee,color="#33415C",fontname="Helvetica",fontsize=11];
+subgraph cluster_a { label="tn.iit.stages"; labeljust=l; color="#8895A8"; fontsize=14;
+ {rank=same; web [label="controller.web\ncontrôleurs MVC (SSR)"]; api [label="controller.api\ncontrôleurs REST"]; config [label="config\nSpring Security"];}
+ service [label="service\nrègles de gestion, transactions"];
+ security [label="security\njetons JWT"]; dto [label="dto\nobjets propres à l'API"]; repository [label="repository\nSpring Data JPA"]; dao [label="dao\nEntityManager"]; exception [label="exception\nerreurs métier"];
+ model [label="model\nentités JPA"]; 
+ web->service; api->service; config->security; api->security; api->dto; config->repository;
+ web->model; web->exception; api->exception; service->repository; service->dao; dao->model; service->exception; service->model [minlen=2]; repository->model; dto->model;
+}}

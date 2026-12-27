@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Étudiants')}"></head>
+<body>
+<nav th:replace="~{fragments :: menu('etudiants')}"></nav>
+<main class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h1 class="h2 mb-0">Étudiants</h1>
+        <a class="btn btn-primary" th:href="@{/admin/etudiants/nouveau}">Ajouter un étudiant</a>
+    </div>
+    <th:block th:replace="~{fragments :: messages}"></th:block>
+    <form class="d-flex flex-wrap align-items-center gap-3 mb-3" th:action="@{/admin/etudiants}" method="get">
+        <input class="form-control recherche" type="search" name="motCle" th:value="${motCle}"
+               placeholder="Nom, prénom ou matricule" aria-label="Rechercher un étudiant"/>
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="sansEncadrant" name="sansEncadrant" value="true"
+                   th:checked="${sansEncadrant}"/>
+            <label class="form-check-label" for="sansEncadrant">Sans encadrant</label>
+        </div>
+        <button class="btn btn-outline-primary" type="submit">Rechercher</button>
+    </form>
+    <p class="text-secondary" th:if="${resultats.isEmpty()}">Aucun étudiant trouvé.</p>
+    <div class="table-responsive" th:unless="${resultats.isEmpty()}">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Matricule</th><th>Étudiant</th><th>Filière</th><th>Encadrant</th><th>Actions</th></tr></thead>
+            <tbody>
+            <tr th:each="e : ${resultats.content}">
+                <td th:text="${e.matricule}">M1</td>
+                <td>
+                    <div class="nom-avec-avatar">
+                        <span class="avatar-etu">👤</span>
+                        <div>
+                            <strong th:text="${e.nomComplet}">Nom</strong>
+                            <div class="text-secondary small" th:text="${e.email}">e-mail</div>
+                        </div>
+                    </div>
+                </td>
+                <td><span th:text="${e.filiere}">Filière</span><div class="text-secondary small" th:text="${e.niveau}">Niveau</div></td>
+                <td>
+                    <form class="d-flex gap-2" th:action="@{/admin/etudiants/{id}/encadrant(id=${e.id})}" method="post">
+                        <select class="form-select form-select-sm" name="enseignantId" aria-label="Encadrant">
+                            <option value="">Non affecté</option>
+                            <option th:each="p : ${enseignants}" th:value="${p.id}" th:text="${p.nomComplet}"
+                                    th:selected="${e.encadrant != null and p.id == e.encadrant.id}">Enseignant</option>
+                        </select>
+                        <button class="btn btn-outline-primary btn-sm" type="submit">Affecter</button>
+                    </form>
+                </td>
+                <td>
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-outline-secondary btn-sm" th:href="@{/admin/etudiants/{id}/modifier(id=${e.id})}">Modifier</a>
+                        <form th:action="@{/admin/etudiants/{id}/supprimer(id=${e.id})}" method="post"
+                              onsubmit="return confirm('Supprimer cet étudiant ?')">
+                            <button class="btn btn-outline-danger btn-sm" type="submit">Supprimer</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <nav th:replace="~{fragments :: pagination(${resultats}, '/admin/etudiants')}"></nav>
+</main>
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>
