@@ -1,0 +1,36 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-stages}
+      MYSQL_USER: ${MYSQL_USER:-stages}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-stages}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-stages-root}
+    volumes:
+      - donnees-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$${MYSQL_USER} -p$${MYSQL_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      start_period: 30s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/${MYSQL_DATABASE:-stages}?allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-stages}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-stages}
+      APP_JWT_SECRET: ${APP_JWT_SECRET:-cle-de-developpement-a-remplacer-en-production}
+      APP_DEMO_DATA: ${APP_DEMO_DATA:-true}
+    volumes:
+      - livrables:/app/uploads
+    ports:
+      - "8080:8080"
+
+volumes:
+  livrables:
+  donnees-mysql:
