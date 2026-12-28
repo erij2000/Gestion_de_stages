@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(titre)">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${titre} + ' · Gestion des stages'">Gestion des stages</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+</head>
+<body>
+
+<!-- Menu -->
+<nav class="navbar navbar-expand-lg navbar-dark" th:fragment="menu(actif)">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">Suivi des stages</a>
+        <ul class="navbar-nav flex-row flex-wrap gap-3 me-auto">
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                <a class="nav-link" th:href="@{/admin}" th:classappend="${actif == 'accueil'} ? 'active'">Tableau de bord</a></li>
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                <a class="nav-link" th:href="@{/admin/stages}" th:classappend="${actif == 'stages'} ? 'active'">Stages</a></li>
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                <a class="nav-link" th:href="@{/admin/etudiants}" th:classappend="${actif == 'etudiants'} ? 'active'">Étudiants</a></li>
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                <a class="nav-link" th:href="@{/admin/enseignants}" th:classappend="${actif == 'enseignants'} ? 'active'">Enseignants</a></li>
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                <a class="nav-link" th:href="@{/admin/entreprises}" th:classappend="${actif == 'entreprises'} ? 'active'">Entreprises</a></li>
+            <li class="nav-item" sec:authorize="hasRole('ENSEIGNANT')">
+                <a class="nav-link" th:href="@{/encadrant}" th:classappend="${actif == 'stages'} ? 'active'">Mes étudiants</a></li>
+        </ul>
+        <form class="d-flex align-items-center gap-3" th:action="@{/deconnexion}" method="post">
+            <span class="text-light small" sec:authentication="name">utilisateur</span>
+            <button class="btn btn-outline-light btn-sm" type="submit">Se déconnecter</button>
+        </form>
+    </div>
+</nav>
+
+<!-- Pied de page -->
+<footer class="container text-secondary small py-4" th:fragment="pied">
+    © 2026
+</footer>
+
+<th:block th:fragment="messages">
+    <div class="alert alert-success" role="status" th:if="${succes}" th:text="${succes}">Succès</div>
+    <div class="alert alert-danger" role="alert" th:if="${erreur}" th:text="${erreur}">Erreur</div>
+</th:block>
+
+<!-- Pagination : résultats est un objet Page de Spring Data -->
+<nav aria-label="Pages" th:fragment="pagination(resultats, url)">
+    <ul class="pagination" th:if="${resultats.totalPages > 1}">
+        <li class="page-item" th:each="i : ${#numbers.sequence(0, resultats.totalPages - 1)}"
+            th:classappend="${i == resultats.number} ? 'active'">
+            <a class="page-link" th:text="${i + 1}"
+               th:href="@{${url}(page=${i},motCle=${motCle},sansEncadrant=${sansEncadrant ?: false})}">1</a>
+        </li>
+    </ul>
+</nav>
+
+<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Étapes validées"
+     th:fragment="progression(valeur)" th:attr="aria-valuenow=${valeur}">
+    <div class="progress-bar" th:style="|width: ${valeur}%|" th:text="|${valeur} %|">0 %</div>
+</div>
+
+<span class="badge" th:fragment="statut(stage)" th:text="${stage.statut.libelle}"
+      th:classappend="|statut-${stage.statut.name()}|">Statut</span>
+
+<!-- Suivi en lecture : partagé par l'administrateur et l'encadrant -->
+<th:block th:fragment="enteteStage(stage)">
+    <h1 class="h2" th:text="${stage.sujet}">Sujet</h1>
+    <p>
+        <span th:replace="~{fragments :: statut(${stage})}"></span>
+        <span class="text-secondary" th:text="|${stage.etudiant.nomComplet} chez ${stage.entreprise.nom}|">Étudiant</span>
+    </p>
+    <div class="card mb-4"><div class="card-body">
+        <dl class="row row-cols-2 row-cols-lg-5 g-3 mb-0">
+            <div class="col"><dt>Encadrant</dt><dd th:text="${stage.etudiant.encadrant?.nomComplet ?: 'Non affecté'}">Encadrant</dd></div>
+            <div class="col"><dt>Filière</dt><dd th:text="${stage.etudiant.filiere}">Filière</dd></div>
+            <div class="col"><dt>Période</dt><dd th:text="|${#temporals.format(stage.dateDebut, 'dd/MM/yyyy')} au ${#temporals.format(stage.dateFin, 'dd/MM/yyyy')}|">Dates</dd></div>
+            <div class="col"><dt>Étapes validées</dt><dd th:text="|${stage.progression} %|">0 %</dd></div>
+            <div class="col"><dt>Avancement déclaré</dt><dd th:text="|${stage.avancementDeclare} %|">0 %</dd></div>
+        </dl>
+        <p class="mt-3 mb-0" th:unless="${#strings.isEmpty(stage.description)}" th:text="${stage.description}">Description</p>
+    </div></div>
+</th:block>
+
+<th:block th:fragment="travaux(stage)">
+    <div class="col">
+        <div class="card h-100"><div class="card-body">
+            <h2 class="h5">Avancement déclaré par l'étudiant</h2>
+            <p class="text-secondary" th:if="${#lists.isEmpty(stage.avancements)}">Aucun avancement déclaré.</p>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item px-0" th:each="a : ${stage.avancements}">
+                    <div class="text-secondary small" th:text="|${#temporals.format(a.dateDeclaration, 'dd/MM/yyyy HH:mm')}, ${a.pourcentage} %|">Date</div>
+                    <span th:text="${a.description}">Description</span>
+                </li>
+            </ul>
+        </div></div>
+    </div>
+    <div class="col">
+        <div class="card h-100"><div class="card-body">
+            <h2 class="h5">Livrables</h2>
+            <p class="text-secondary" th:if="${#lists.isEmpty(stage.livrables)}">Aucun livrable déposé.</p>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item px-0" th:each="l : ${stage.livrables}">
+                    <div class="text-secondary small" th:text="${#temporals.format(l.dateDepot, 'dd/MM/yyyy HH:mm')}">Date</div>
+                    <a th:href="${l.url}" th:text="${l.titre}" target="_blank" rel="noopener noreferrer">Titre</a>
+                    <div th:text="${l.commentaire}">Commentaire</div>
+                </li>
+            </ul>
+        </div></div>
+    </div>
+</th:block>
+
+</body>
+</html>

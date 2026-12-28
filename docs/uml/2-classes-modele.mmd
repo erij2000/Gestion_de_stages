@@ -1,0 +1,77 @@
+classDiagram
+direction TB
+class Utilisateur {
+  <<abstract>>
+  -Long id
+  -String nom
+  -String prenom
+  -String email
+  -String motDePasse
+  +getRole() Role
+}
+class Administrateur
+class Enseignant {
+  -String departement
+  -String grade
+}
+class Etudiant {
+  -String matricule
+  -String filiere
+  -String niveau
+}
+class Entreprise {
+  -Long id
+  -String nom
+  -String secteur
+  -String ville
+}
+class Stage {
+  -Long id
+  -String sujet
+  -LocalDate dateDebut
+  -LocalDate dateFin
+  -StatutStage statut
+  +getProgression() int
+  +getAvancementDeclare() int
+  +isModifiable() boolean
+  +demarrerSiNecessaire() void
+}
+class Etape {
+  -int ordre
+  -String libelle
+  -LocalDate dateValidation
+  +isValidee() boolean
+}
+class Avancement {
+  -String description
+  -Integer pourcentage
+  -LocalDateTime dateDeclaration
+}
+class Livrable {
+  -String titre
+  -String url
+  -LocalDateTime dateDepot
+}
+class Reunion {
+  -LocalDateTime dateHeure
+  -String lieu
+  -String ordreDuJour
+  -String compteRendu
+  -StatutReunion statut
+}
+class Observation {
+  -TypeObservation type
+  -String contenu
+  -LocalDateTime dateCreation
+}
+Utilisateur <|-- Administrateur
+Utilisateur <|-- Enseignant
+Utilisateur <|-- Etudiant
+Enseignant "0..1" <-- "*" Etudiant : encadrant
+Etudiant "1" <-- "0..1" Stage : etudiant
+Entreprise "1" <-- "*" Stage : entreprise
+Stage "1" *-- "*" Etape
+Stage "1" *-- "*" Avancement
+Stage "1" *-- "*" Livrable
+Stage "1" *-- "*" Reunion
+Stage "1" *-- "*" Observation

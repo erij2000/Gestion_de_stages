@@ -1,0 +1,24 @@
+sequenceDiagram
+actor E as Enseignant
+participant N as Navigateur
+participant C as EncadrantController
+participant S as SuiviService
+participant R as StageRepository
+participant T as Thymeleaf
+E->>N: Clique sur « Valider »
+N->>C: POST /encadrant/stages/1/etapes/2/valider
+C->>S: validerEtape(1, 2, email)
+S->>R: findById(1)
+R-->>S: Stage
+S->>S: Vérifie l'encadrant et l'ordre des étapes
+alt Règle respectée
+  S-->>C: Étape validée
+else Étape précédente en attente
+  S-->>C: RegleMetierException
+end
+C-->>N: 302 vers /encadrant/stages/1 avec un message
+N->>C: GET /encadrant/stages/1
+C->>S: stageEncadre(1, email)
+S-->>C: Stage
+C->>T: Vue encadrant/stage-detail
+T-->>N: Page HTML complète

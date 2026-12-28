@@ -1,0 +1,627 @@
+/* Thème IIT Bleu & Or / Jaune vif — Design moderne, épuré et dynamique */
+:root {
+    --iit-navy: #0a284d;
+    --iit-blue: #0f3b70;
+    --iit-blue-vivid: #145ea8;
+    --iit-blue-soft: #e6f0ff;
+    --iit-gold: #f59e0b;
+    --iit-gold-dark: #d97706;
+    --iit-gold-soft: #fef3c7;
+    --iit-green: #10b981;
+    --iit-green-dark: #059669;
+    --iit-purple: #7c3aed;
+    --iit-teal: #0891b2;
+    --iit-red: #ef4444;
+    --iit-bg: #f0f5fc;
+    --iit-surface: #ffffff;
+    --iit-border: #dce5f2;
+    --iit-text: #1e293b;
+    --iit-muted: #52607a;
+}
+
+body {
+    background: linear-gradient(180deg, #ebf2fc 0%, var(--iit-bg) 100%);
+    color: var(--iit-text);
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* ===== ZÉRO soulignement moche sur tous les liens et boutons ===== */
+a,
+a:hover,
+a:focus,
+.btn,
+.btn-link,
+.alert-link {
+    text-decoration: none !important;
+}
+
+a {
+    color: var(--iit-blue-vivid);
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+
+a:hover {
+    color: var(--iit-navy);
+}
+
+.alert-link {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: var(--iit-gold);
+    color: var(--iit-navy) !important;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.alert-link:hover {
+    background: var(--iit-gold-dark);
+    color: #fff !important;
+    transform: translateY(-1px);
+}
+
+/* Transformer tous les éventuels .btn-link en vrais boutons propres */
+.btn-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem 1.05rem !important;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--iit-muted) !important;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+.btn-link:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+    color: var(--iit-navy) !important;
+}
+
+/* ===== Barre de navigation (Admin / Enseignant / Étudiant) ===== */
+.navbar {
+    background: linear-gradient(135deg, var(--iit-navy) 0%, var(--iit-blue) 55%, var(--iit-blue-vivid) 100%);
+    border-bottom: 4px solid var(--iit-gold);
+    box-shadow: 0 4px 18px rgba(10, 40, 77, 0.24);
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff !important;
+}
+
+.navbar-brand::before {
+    content: "";
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    background: var(--iit-gold);
+    border-radius: 50%;
+    margin-right: 10px;
+    vertical-align: middle;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28);
+}
+
+.navbar .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 0.42rem 0.9rem !important;
+    transition: all 0.18s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.navbar .nav-link.active {
+    color: var(--iit-navy) !important;
+    background: var(--iit-gold);
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+}
+
+/* Menu de l'espace étudiant */
+.lien-menu {
+    display: inline-block;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    margin-right: 10px;
+    padding: 0.42rem 0.9rem;
+    border-radius: 8px;
+    transition: all 0.18s ease;
+}
+
+.lien-menu:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.lien-menu.actif {
+    color: var(--iit-navy);
+    background: var(--iit-gold);
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+}
+
+.session {
+    float: right;
+    display: inline-flex;
+    align-items: center;
+}
+
+@media (max-width: 640px) {
+    .session {
+        float: none;
+        display: block;
+        margin-top: 10px;
+    }
+}
+
+/* ===== Page de connexion (CENTRÉE pour tous les rôles) ===== */
+.connexion {
+    max-width: 460px;
+    margin: 0 auto;
+    padding-top: 8vh;
+}
+
+.connexion .card {
+    border: none;
+    border-top: 5px solid var(--iit-gold);
+    border-radius: 18px;
+    box-shadow: 0 20px 48px rgba(10, 40, 77, 0.16);
+    background: #ffffff;
+}
+
+.connexion h1 {
+    color: var(--iit-navy);
+    font-weight: 800;
+}
+
+.lien-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.55rem 1rem;
+    border-radius: 10px;
+    background: var(--iit-blue-soft);
+    color: var(--iit-blue-vivid) !important;
+    font-weight: 600;
+    transition: all 0.18s ease;
+}
+
+.lien-pill:hover {
+    background: #dbeafe;
+    color: var(--iit-navy) !important;
+}
+
+/* ===== Hero Banner (Admin & Étudiant) ===== */
+.hero-iit {
+    background: linear-gradient(135deg, var(--iit-navy) 0%, var(--iit-blue) 55%, var(--iit-blue-vivid) 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 1.65rem 1.85rem;
+    border-bottom: 4px solid var(--iit-gold);
+    box-shadow: 0 12px 28px rgba(10, 40, 77, 0.18);
+    margin-bottom: 1.5rem;
+}
+
+.hero-iit h1, .hero-iit .h2 {
+    color: #ffffff !important;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+}
+
+.hero-iit p {
+    color: rgba(255, 255, 255, 0.86);
+    margin-bottom: 0;
+}
+
+/* ===== Titres & Mise en page ===== */
+h1, .h1, h2, .h2, h3, .h3 {
+    color: var(--iit-navy);
+    font-weight: 700;
+}
+
+h2.h5, h3.h5 {
+    border-left: 4px solid var(--iit-gold);
+    padding-left: 10px;
+    margin-bottom: 0.9rem;
+    font-weight: 700;
+}
+
+.etroit { max-width: 680px; margin: 0 auto; }
+.recherche { max-width: 340px; }
+
+/* ===== Avatar personne devant nom étudiant ===== */
+.nom-avec-avatar {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar-etu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e0ecff 0%, #fef3c7 100%);
+    border: 2px solid #cbd5e1;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+/* ===== Cartes générales ===== */
+.card {
+    background: var(--iit-surface);
+    border: 1px solid var(--iit-border);
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(15, 59, 112, 0.06);
+}
+
+/* ===== Cartes KPI colorées & dynamiques ===== */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 14px;
+    margin-bottom: 1.5rem;
+}
+
+.kpi-tile {
+    border-radius: 16px;
+    padding: 1.15rem 1.2rem;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kpi-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.18);
+}
+
+.kpi-tile .kpi-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.9;
+}
+
+.kpi-tile .kpi-num {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-top: 4px;
+}
+
+.kpi-tile .kpi-emoji {
+    position: absolute;
+    right: 12px;
+    bottom: 8px;
+    font-size: 2.2rem;
+    opacity: 0.24;
+    pointer-events: none;
+}
+
+.kpi-blue   { background: linear-gradient(135deg, #0f3b70 0%, #2563eb 100%); }
+.kpi-gold   { background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%); }
+.kpi-green  { background: linear-gradient(135deg, #047857 0%, #10b981 100%); }
+.kpi-teal   { background: linear-gradient(135deg, #0e7490 0%, #06b6d4 100%); }
+.kpi-purple { background: linear-gradient(135deg, #5b21b6 0%, #8b5cf6 100%); }
+.kpi-indigo { background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%); }
+
+/* Barres statistiques horizontales (Admin Dashboard) */
+.stat-bar-row {
+    margin-bottom: 0.9rem;
+}
+
+.stat-bar-row:last-child {
+    margin-bottom: 0;
+}
+
+.stat-bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--iit-text);
+}
+
+.stat-bar-track {
+    height: 12px;
+    background: #e2ecf8;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.6s ease;
+}
+
+.fill-blue   { background: linear-gradient(90deg, #0f3b70, #3b82f6); }
+.fill-gold   { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.fill-green  { background: linear-gradient(90deg, #059669, #34d399); }
+.fill-red    { background: linear-gradient(90deg, #dc2626, #f87171); }
+.fill-purple { background: linear-gradient(90deg, #6d28d9, #a78bfa); }
+
+/* ===== dt / dd classiques (fiches détail) ===== */
+dt {
+    color: var(--iit-muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+}
+
+dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--iit-text);
+}
+
+.chiffres dd {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--iit-blue-vivid);
+}
+
+/* ===== Tableaux ===== */
+.table {
+    background: var(--iit-surface);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(15, 59, 112, 0.06);
+    border: 1px solid var(--iit-border);
+}
+
+.table thead th {
+    background: linear-gradient(135deg, var(--iit-blue) 0%, var(--iit-blue-vivid) 100%);
+    color: #ffffff;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: none;
+    padding: 0.8rem 1rem;
+}
+
+.table tbody td,
+.table tbody th {
+    padding: 0.78rem 1rem;
+    vertical-align: middle;
+    border-color: var(--iit-border);
+}
+
+.table tbody tr:hover {
+    background-color: var(--iit-blue-soft);
+}
+
+/* ===== Boutons ===== */
+.btn {
+    border-radius: 9px;
+    font-weight: 600;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--iit-blue) 0%, var(--iit-blue-vivid) 100%);
+    border: none;
+    box-shadow: 0 4px 12px rgba(20, 94, 168, 0.28);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--iit-navy) 0%, var(--iit-blue) 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(10, 40, 77, 0.32);
+}
+
+.btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.btn-outline-light:hover {
+    background: var(--iit-gold);
+    border-color: var(--iit-gold);
+    color: var(--iit-navy);
+}
+
+.btn-outline-primary {
+    color: var(--iit-blue-vivid);
+    border-color: var(--iit-blue-vivid);
+}
+
+.btn-outline-primary:hover {
+    background: var(--iit-blue-vivid);
+    border-color: var(--iit-blue-vivid);
+    color: #ffffff;
+}
+
+.btn-outline-secondary {
+    border-color: #cbd5e1;
+    color: var(--iit-muted);
+    background: #ffffff;
+}
+
+.btn-outline-secondary:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+    color: var(--iit-navy);
+}
+
+/* ===== Alertes ===== */
+.alert {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.alert-warning {
+    background: var(--iit-gold-soft);
+    color: #78350f;
+    border-left: 5px solid var(--iit-gold);
+}
+
+.alert-success {
+    background: #dcfce7;
+    color: #14532d;
+    border-left: 5px solid #16a34a;
+}
+
+.alert-danger {
+    background: #fee2e2;
+    color: #7f1d1d;
+    border-left: 5px solid #dc2626;
+}
+
+/* ===== Badges de statut ===== */
+.badge {
+    font-weight: 700;
+    padding: 0.42em 0.82em;
+    border-radius: 999px;
+    letter-spacing: 0.01em;
+}
+
+.statut-PLANIFIE { background: #f59e0b; color: #1e293b; }
+.statut-EN_COURS { background: #2563eb; color: #ffffff; }
+.statut-TERMINE  { background: #10b981; color: #ffffff; }
+.statut-ANNULE   { background: #ef4444; color: #ffffff; }
+
+/* ===== Barres de progression ===== */
+.progress {
+    min-width: 120px;
+    height: 18px;
+    border-radius: 999px;
+    background-color: #dbe7f5;
+    box-shadow: inset 0 1px 2px rgba(10, 40, 77, 0.1);
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #145ea8 0%, #2563eb 60%, #f59e0b 100%);
+    font-weight: 700;
+    font-size: 0.75rem;
+}
+
+/* ===== Étapes de progression ===== */
+.etapes {
+    list-style: none;
+    counter-reset: etape;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.etapes li {
+    counter-increment: etape;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 14px;
+    background: #f8fbff;
+    border: 1px solid var(--iit-border);
+    border-top: 4px solid var(--iit-gold);
+    border-radius: 12px;
+    transition: transform 0.15s ease;
+}
+
+.etapes li:hover {
+    transform: translateY(-2px);
+}
+
+.etapes li::before {
+    content: counter(etape);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--iit-gold-soft);
+    color: var(--iit-gold-dark);
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+.etapes li.validee {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    border-top-color: #16a34a;
+}
+
+.etapes li.validee::before {
+    background: #16a34a;
+    color: #ffffff;
+}
+
+/* ===== Listes, Pagination & Pied de page ===== */
+.list-group-item {
+    background: transparent;
+    overflow-wrap: anywhere;
+    border-color: var(--iit-border);
+}
+
+.page-item.active .page-link {
+    background-color: var(--iit-blue-vivid);
+    border-color: var(--iit-blue-vivid);
+}
+
+.page-link {
+    color: var(--iit-blue-vivid);
+    border-radius: 8px;
+    margin: 0 2px;
+}
+
+footer {
+    border-top: 1px solid var(--iit-border);
+    margin-top: 2rem;
+    color: var(--iit-muted) !important;
+    text-align: center;
+}
+
+/* ===== Champs de formulaire ===== */
+.form-control,
+.form-select {
+    border-radius: 9px;
+    border-color: #cbd5e1;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--iit-blue-vivid);
+    box-shadow: 0 0 0 0.2rem rgba(20, 94, 168, 0.18);
+}
+
+/* Cartes colorées espace étudiant */
+.card-accent-blue   { border-top: 4px solid #2563eb; }
+.card-accent-gold   { border-top: 4px solid #f59e0b; }
+.card-accent-green  { border-top: 4px solid #10b981; }
+.card-accent-purple { border-top: 4px solid #7c3aed; }

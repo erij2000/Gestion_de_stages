@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Mes étudiants')}"></head>
+<body>
+<nav th:replace="~{fragments :: menu('stages')}"></nav>
+<main class="container py-4">
+    <h1 class="h2 mb-3">Mes étudiants</h1>
+    <p class="text-secondary" th:if="${stages.isEmpty()}">Aucun étudiant en stage ne vous est affecté pour le moment.</p>
+    <div class="table-responsive" th:unless="${stages.isEmpty()}">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Étudiant</th><th>Sujet</th><th>Entreprise</th><th>Statut</th><th>Étapes validées</th><th class="text-end">Déclaré</th></tr></thead>
+            <tbody>
+            <tr th:each="s : ${stages}">
+                <td>
+                    <a class="nom-avec-avatar fw-semibold" th:href="@{/encadrant/stages/{id}(id=${s.id})}">
+                        <span class="avatar-etu">👤</span>
+                        <span th:text="${s.etudiant.nomComplet}">Étudiant</span>
+                    </a>
+                </td>
+                <td th:text="${s.sujet}">Sujet</td>
+                <td th:text="${s.entreprise.nom}">Entreprise</td>
+                <td><span th:replace="~{fragments :: statut(${s})}"></span></td>
+                <td><div th:replace="~{fragments :: progression(${s.progression})}"></div></td>
+                <td class="text-end" th:text="|${s.avancementDeclare} %|">0 %</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

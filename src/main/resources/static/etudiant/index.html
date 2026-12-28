@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Espace étudiant · Gestion des stages</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/app.css">
+    <script type="module" src="/etudiant/app.js"></script>
+</head>
+<body>
+<nav class="navbar navbar-expand navbar-dark">
+    <div class="container">
+        <span class="navbar-brand">Espace étudiant</span>
+        <div class="flex-grow-1" id="session" hidden>
+            <a class="lien-menu" href="#accueil">Tableau de bord</a>
+            <a class="lien-menu" href="#stage">Mon stage</a>
+            <span class="session">
+            <span class="text-light small me-3" id="utilisateur"></span>
+            <button class="btn btn-outline-light btn-sm" type="button" id="deconnexion">Se déconnecter</button>
+            </span>
+        </div>
+    </div>
+</nav>
+<main class="container py-4">
+    <div id="messages" aria-live="polite"></div>
+    <div id="vue"><p class="text-secondary text-center py-5">Chargement…</p></div>
+</main>
+<footer class="container text-secondary small py-4">© 2026</footer>
+</body>
+</html>
