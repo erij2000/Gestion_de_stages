@@ -1,0 +1,27 @@
+sequenceDiagram
+actor E as Étudiant
+participant J as app.js et api.js
+participant F as FiltreJwt
+participant A as Contrôleurs REST
+participant S as SuiviService
+participant R as Repositories
+E->>J: E-mail et mot de passe
+J->>A: POST /api/connexion
+A-->>J: Jeton JWT
+E->>J: Saisit un avancement
+J->>F: POST /api/mon-stage/avancements avec Authorization: Bearer
+F->>F: Vérifie la signature et la date
+alt Jeton refusé
+  F-->>J: 401
+  J-->>E: Formulaire de connexion
+else Jeton valide
+  F->>A: Requête et utilisateur identifié
+  A->>S: declarerAvancement(email, avancement)
+  S->>R: trouverParEmailEtudiant(email), save(avancement)
+  R-->>S: Avancement
+  S-->>A: Avancement
+  A-->>J: 201 Created (JSON)
+  J->>A: GET /api/mon-stage (avec le jeton)
+  A-->>J: StageDto (JSON)
+  J-->>E: Page mise à jour sans rechargement
+end

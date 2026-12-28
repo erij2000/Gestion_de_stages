@@ -1,0 +1,9 @@
+digraph S { rankdir=TB; nodesep=0.3; ranksep=0.5; node [shape=record,style=filled,fillcolor="#EAF1F8",color="#14213D",fontname="Helvetica",fontsize=13]; edge [arrowhead=vee,color="#33415C"];
+E [label="{EtudiantService|chercher(motCle, sansEncadrant, page) : Page\ltrouverParEmail(email) : Etudiant\lcreer(etudiant) : Etudiant\lmodifier(id, etudiant) : Etudiant\lsupprimer(id) : void\laffecterEncadrant(etudiantId, enseignantId) : void\l}"];
+N [label="{EnseignantService|chercher(motCle, page) : Page\lcreer(enseignant) : Enseignant\lmodifier(id, enseignant) : Enseignant\lsupprimer(id) : void\l}"];
+C [label="{CompteService|trouver(email) : Utilisateur\lcopierIdentite(saisie, compte) : void\l}"];
+P [label="{EntrepriseService|chercher(motCle, page) : Page\lcreer(entreprise) : Entreprise\lmodifier(id, entreprise) : Entreprise\lsupprimer(id) : void\l}"];
+T [label="{StageService|chercher(motCle, page) : Page\lcreer(email, stage, entrepriseId) : Stage\lmodifier(email, stage, entrepriseId) : Stage\lannuler(id) : void\lstatistiques() : Map\l}"];
+V [label="{SuiviService|stageDeLEtudiant(email) : Stage\ldeclarerAvancement(email, avancement) : Avancement\ldeposerLivrable(email, livrable) : Livrable\lstagesEncadres(email) : List\lplanifierReunion(stageId, email, reunion) : void\lajouterObservation(stageId, email, observation) : void\lvaliderEtape(stageId, etapeId, email) : void\l}"];
+F [label="{FichierService|enregistrer(fichier) : String\ltrouver(nom) : Path\l}"];
+{rank=same; E N F} {rank=same; P T V} E->C; N->C; C->T [style=invis]; C->P [style=invis]; C->V [style=invis];}

@@ -1,0 +1,6 @@
+digraph D { rankdir=LR; nodesep=0.5; ranksep=1.3; fontname="Helvetica"; node [shape=component,style=filled,fillcolor="#EAF1F8",color="#14213D",fontname="Helvetica",fontsize=13,margin="0.22,0.14"]; edge [fontname="Helvetica",fontsize=12,color="#33415C",arrowhead=vee];
+subgraph cluster_c { label="«device» Poste client"; color="#8895A8"; subgraph cluster_n { label="«execution environment» Navigateur"; ssr [label="Pages HTML\nadministrateur, enseignant"]; csr [label="Client JavaScript\nindex.html, app.js, api.js"]; } }
+subgraph cluster_h { label="«device» Hôte Docker (Docker Compose)"; color="#8895A8"; fic [label="«volume»\nlivrables",shape=folder,fillcolor="#FBF3E2"];
+ subgraph cluster_app { label="«container» app\neclipse-temurin:21-jre-alpine"; jar [label="«artifact»\ngestion-stages.jar\n(Tomcat embarqué)"]; }
+ subgraph cluster_db { label="«container» db\nmysql:8.4"; pg [label="MySQL\nbase « stages »",shape=cylinder]; vol [label="«volume»\ndonnees-mysql",shape=folder,fillcolor="#FBF3E2"]; }}
+ssr->jar [label="HTTP 8080\nHTML, session"]; csr->jar [label="HTTP 8080\nJSON, jeton JWT"]; jar->pg [label="JDBC\n3306"]; jar->fic [style=dashed]; pg->vol [style=dashed]; }

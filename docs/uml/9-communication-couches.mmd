@@ -1,0 +1,47 @@
+flowchart TB
+subgraph N["Navigateur"]
+  P["Pages HTML<br/>administrateur, enseignant"]
+  J["app.js et api.js<br/>étudiant"]
+end
+subgraph SE["Sécurité (Spring Security)"]
+  SS["Session et jeton CSRF"]
+  FJ["FiltreJwt"]
+end
+subgraph C["Couche présentation"]
+  CW["controller.web<br/>AdminStageController, EncadrantController..."]
+  CA["controller.api<br/>MonStageApiController, StageApiController..."]
+end
+subgraph S["Couche métier (service)"]
+  EE["EtudiantService<br/>EnseignantService"]
+  ST["StageService<br/>EntrepriseService"]
+  SU["SuiviService"]
+  CS["CompteService"]
+end
+subgraph R["Couche persistance (repository et dao)"]
+  RC["UtilisateurRepository"]
+  RP["EtudiantRepository<br/>EnseignantRepository"]
+  RS["StageRepository, EntrepriseRepository<br/>StatistiqueDaoImpl"]
+  RV["Avancement, Livrable, Reunion,<br/>Observation Repository"]
+end
+H["Hibernate (JPA)"]
+B[("Base MySQL")]
+P <-->|"formulaire, page HTML"| SS
+J <-->|"JSON et jeton JWT"| FJ
+SS --> CW
+FJ --> CA
+CW -->|"entités"| EE
+CW --> ST
+CW --> SU
+CA --> ST
+CA -->|"entités"| SU
+EE --> CS
+CS --> RC
+EE --> RP
+ST --> RS
+SU --> RS
+SU --> RV
+RC --> H
+RP --> H
+RS -->|"entités, JPQL"| H
+RV --> H
+H <-->|"SQL par JDBC"| B

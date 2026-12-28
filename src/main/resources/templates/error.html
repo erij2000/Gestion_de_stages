@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Erreur')}"></head>
+<body>
+<main class="container connexion">
+    <h1 class="h2" th:text="|Erreur ${status}|">Erreur</h1>
+    <p th:if="${status == 403}">Vous n'avez pas accès à cette page.</p>
+    <p th:if="${status == 404}">Cette page n'existe pas.</p>
+    <p th:if="${status != 403 and status != 404}">La demande n'a pas pu être traitée.</p>
+    <p><a th:href="@{/}">Revenir à l'accueil</a></p>
+</main>
+</body>
+</html>

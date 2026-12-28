@@ -1,0 +1,17 @@
+digraph R { rankdir=TB; nodesep=0.3; ranksep=0.45; node [shape=record,style=filled,fillcolor="#EAF1F8",color="#14213D",fontname="Helvetica",fontsize=13]; edge [arrowhead=empty,color="#33415C"];
+J [label="{«interface»\nJpaRepository\<T, Long\>|findById(id) : Optional\<T\>\lsave(entite) : T\ldelete(entite) : void\l}"];
+S [label="{«interface»\nStageRepository|chercher(motCle, page) : Page\ltrouverParEmailEtudiant(email) : Optional\ltrouverParEmailEncadrant(email) : List\lexistsByEtudiantId(id) : boolean\l}"];
+E [label="{«interface»\nEtudiantRepository|chercher(motCle, sansEncadrant, page) : Page\lfindByEmailIgnoreCase(email) : Optional\lexistsByMatriculeIgnoreCase(m) : boolean\lexistsByEncadrantId(id) : boolean\lcountByEncadrantIsNull() : long\l}"];
+U [label="{«interface»\nUtilisateurRepository|findByEmailIgnoreCase(email) : Optional\lexistsByEmailIgnoreCase(email) : boolean\l}"];
+N [label="{«interface»\nEnseignantRepository|chercher(motCle, page) : Page\l}"];
+P [label="{«interface»\nEntrepriseRepository|chercher(motCle, page) : Page\lfindByNomIgnoreCase(nom) : Optional\lexistsByNomIgnoreCase(nom) : boolean\l}"];
+A [label="«interface»\nAvancementRepository"]; L [label="«interface»\nLivrableRepository"]; RR [label="«interface»\nReunionRepository"]; O [label="«interface»\nObservationRepository"];
+S->J; E->J;
+DI [label="{«interface»\nIStatistiqueDao|compterParStatut(statut) : long\lcompterParEntreprise() : List\l}",fillcolor="#FBF3E2"];
+DC [label="{«Repository»\nStatistiqueDaoImpl|em : EntityManager\l}",fillcolor="#FBF3E2"];
+{rank=same; S E DI} {rank=same; J DC} DI->DC [dir=back,arrowtail=empty,style=dashed];
+J->{U P} [dir=back,arrowtail=empty,weight=1];
+node [fontsize=13]; {rank=same; N A L} {rank=same; RR O}
+edge [dir=back,arrowtail=empty,constraint=false]; J->{N A L RR O};
+edge [style=invis,constraint=true]; U->N; U->A; P->L; A->RR; A->O;
+}

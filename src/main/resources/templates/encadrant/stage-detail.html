@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Suivi du stage')}"></head>
+<body>
+<nav th:replace="~{fragments :: menu('stages')}"></nav>
+<main class="container py-4">
+    <th:block th:replace="~{fragments :: messages}"></th:block>
+    <th:block th:replace="~{fragments :: enteteStage(${stage})}"></th:block>
+
+    <div class="card mb-4"><div class="card-body">
+        <h2 class="h5">Étapes de progression</h2>
+        <ol class="etapes">
+            <li th:each="e : ${stage.etapes}" th:classappend="${e.validee} ? 'validee'">
+                <span th:text="${e.libelle}">Étape</span>
+                <span class="text-secondary small" th:if="${e.validee}" th:text="|Validée le ${#temporals.format(e.dateValidation, 'dd/MM/yyyy')}|">Validée</span>
+                <form th:if="${!e.validee and stage.modifiable}" method="post"
+                      th:action="@{/encadrant/stages/{s}/etapes/{e}/valider(s=${stage.id},e=${e.id})}">
+                    <button class="btn btn-outline-primary btn-sm" type="submit">Valider</button>
+                </form>
+            </li>
+        </ol>
+    </div></div>
+
+    <div class="row row-cols-1 row-cols-lg-2 g-4">
+        <th:block th:replace="~{fragments :: travaux(${stage})}"></th:block>
+
+        <div class="col">
+            <div class="card h-100"><div class="card-body">
+                <h2 class="h5">Réunions de suivi</h2>
+                <p class="text-secondary" th:if="${#lists.isEmpty(stage.reunions)}">Aucune réunion planifiée.</p>
+                <ul class="list-group list-group-flush mb-3">
+                    <li class="list-group-item px-0" th:each="r : ${stage.reunions}">
+                        <div class="text-secondary small" th:text="|${#temporals.format(r.dateHeure, 'dd/MM/yyyy HH:mm')}, ${r.lieu} (${r.statut.libelle})|">Date</div>
+                        <div th:text="${r.ordreDuJour}">Ordre du jour</div>
+                        <div th:unless="${#strings.isEmpty(r.compteRendu)}" th:text="|Compte rendu : ${r.compteRendu}|">Compte rendu</div>
+                        <form class="mt-2" th:if="${r.statut.name() == 'PLANIFIEE' and stage.modifiable}" method="post"
+                              th:action="@{/encadrant/stages/{s}/reunions/{r}(s=${stage.id},r=${r.id})}">
+                            <label class="form-label" th:for="|cr-${r.id}|">Compte rendu</label>
+                            <textarea class="form-control mb-2" name="compteRendu" rows="2" maxlength="2000" th:id="|cr-${r.id}|"></textarea>
+                            <button class="btn btn-outline-primary btn-sm" type="submit" name="statut" value="TENUE">Réunion tenue</button>
+                            <button class="btn btn-outline-secondary btn-sm" type="submit" name="statut" value="ANNULEE">Réunion annulée</button>
+                        </form>
+                    </li>
+                </ul>
+                <form th:if="${stage.modifiable}" th:object="${reunion}" method="post"
+                      th:action="@{/encadrant/stages/{s}/reunions(s=${stage.id})}">
+                    <h3 class="h6">Planifier une réunion</h3>
+                    <div class="mb-3">
+                        <label class="form-label" for="dateHeure">Date et heure</label>
+                        <input class="form-control" type="datetime-local" th:field="*{dateHeure}" th:errorclass="is-invalid"/>
+                        <div class="invalid-feedback" th:errors="*{dateHeure}">Erreur</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="lieu">Lieu ou lien</label>
+                        <input class="form-control" type="text" th:field="*{lieu}" th:errorclass="is-invalid"/>
+                        <div class="invalid-feedback" th:errors="*{lieu}">Erreur</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="ordreDuJour">Ordre du jour</label>
+                        <textarea class="form-control" rows="2" th:field="*{ordreDuJour}" th:errorclass="is-invalid"></textarea>
+                        <div class="invalid-feedback" th:errors="*{ordreDuJour}">Erreur</div>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Planifier</button>
+                </form>
+            </div></div>
+        </div>
+
+        <div class="col">
+            <div class="card h-100"><div class="card-body">
+                <h2 class="h5">Observations et recommandations</h2>
+                <p class="text-secondary" th:if="${#lists.isEmpty(stage.observations)}">Aucune observation.</p>
+                <ul class="list-group list-group-flush mb-3">
+                    <li class="list-group-item px-0" th:each="o : ${stage.observations}">
+                        <div class="text-secondary small" th:text="|${o.type.libelle}, ${#temporals.format(o.dateCreation, 'dd/MM/yyyy HH:mm')}|">Type</div>
+                        <span th:text="${o.contenu}">Contenu</span>
+                    </li>
+                </ul>
+                <form th:if="${stage.modifiable}" th:object="${observation}" method="post"
+                      th:action="@{/encadrant/stages/{s}/observations(s=${stage.id})}">
+                    <h3 class="h6">Ajouter une observation</h3>
+                    <div class="mb-3">
+                        <div class="form-check form-check-inline" th:each="t : ${types}">
+                            <input class="form-check-input" type="radio" name="type" th:id="|type-${t.name()}|"
+                                   th:value="${t.name()}" th:checked="${observation.type == t}"/>
+                            <label class="form-check-label" th:for="|type-${t.name()}|" th:text="${t.libelle}">Type</label>
+                        </div>
+                        <div class="text-danger small" th:if="${#fields.hasErrors('type')}" th:errors="*{type}">Erreur</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="contenu">Contenu</label>
+                        <textarea class="form-control" rows="3" th:field="*{contenu}" th:errorclass="is-invalid"></textarea>
+                        <div class="invalid-feedback" th:errors="*{contenu}">Erreur</div>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Ajouter</button>
+                </form>
+            </div></div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

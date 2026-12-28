@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Détail du stage')}"></head>
+<body>
+<nav th:replace="~{fragments :: menu('stages')}"></nav>
+<main class="container py-4">
+    <th:block th:replace="~{fragments :: messages}"></th:block>
+    <th:block th:replace="~{fragments :: enteteStage(${stage})}"></th:block>
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <form th:if="${stage.modifiable}" th:action="@{/admin/stages/{id}/annuler(id=${stage.id})}" method="post"
+              onsubmit="return confirm('Annuler ce stage ? Le suivi sera clos.')">
+            <button class="btn btn-outline-secondary" type="submit">Annuler le stage</button>
+        </form>
+        <form th:action="@{/admin/stages/{id}/supprimer(id=${stage.id})}" method="post"
+              onsubmit="return confirm('Supprimer ce stage et tout son suivi ?')">
+            <button class="btn btn-outline-danger" type="submit">Supprimer</button>
+        </form>
+    </div>
+    <div class="card mb-4"><div class="card-body">
+        <h2 class="h5">Étapes de progression</h2>
+        <ol class="etapes">
+            <li th:each="e : ${stage.etapes}" th:classappend="${e.validee} ? 'validee'">
+                <span th:text="${e.libelle}">Étape</span>
+                <span class="text-secondary small" th:text="${e.validee} ? |Validée le ${#temporals.format(e.dateValidation, 'dd/MM/yyyy')}| : 'En attente'">État</span>
+            </li>
+        </ol>
+    </div></div>
+    <div class="row row-cols-1 row-cols-lg-2 g-4">
+        <th:block th:replace="~{fragments :: travaux(${stage})}"></th:block>
+    </div>
+</main>
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

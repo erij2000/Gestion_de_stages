@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Entreprise')}"></head>
+<body>
+<nav th:replace="~{fragments :: menu('entreprises')}"></nav>
+<main class="container py-4 etroit">
+    <h1 class="h2" th:text="${idModifie == null} ? 'Ajouter une entreprise' : 'Modifier une entreprise'">Entreprise</h1>
+    <form th:object="${entreprise}" method="post"
+          th:action="${idModifie == null} ? @{/admin/entreprises} : @{/admin/entreprises/{id}(id=${idModifie})}">
+        <div class="alert alert-danger" role="alert" th:each="err : ${#fields.globalErrors()}" th:text="${err}">Erreur</div>
+        <div class="mb-3">
+            <label class="form-label" for="nom">Nom</label>
+            <input class="form-control" type="text" th:field="*{nom}" th:errorclass="is-invalid"/>
+            <div class="invalid-feedback" th:errors="*{nom}">Erreur</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="secteur">Secteur</label>
+            <input class="form-control" type="text" th:field="*{secteur}"/>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="ville">Ville</label>
+            <input class="form-control" type="text" th:field="*{ville}"/>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="adresse">Adresse</label>
+            <input class="form-control" type="text" th:field="*{adresse}"/>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="emailContact">E-mail de contact</label>
+            <input class="form-control" type="email" th:field="*{emailContact}" th:errorclass="is-invalid"/>
+            <div class="invalid-feedback" th:errors="*{emailContact}">Erreur</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="telephone">Téléphone</label>
+            <input class="form-control" type="text" th:field="*{telephone}"/>
+        </div>
+        <div class="d-flex gap-2 mt-2">
+            <button class="btn btn-primary" type="submit">Enregistrer</button>
+            <a class="btn btn-outline-secondary" th:href="@{/admin/entreprises}">Annuler</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>
