@@ -281,13 +281,13 @@ async function afficherStage() {
         el('div', { class: 'row row-cols-1 row-cols-lg-2 g-4' },
             colonne(avancements(s)), colonne(livrables(s)), colonne(observations(s)), colonne(reunions(s))));
 }
-
-/** Renvoie le stage de l'étudiant, ou null s'il n'en a pas encore saisi. */
+let messageSansStage = '';
+/** Renvoie le stage de l'étudiant, ou null s'il n'en a pas (le serveur en donne la raison). */
 async function stageOuNull() {
     try {
         return await api.monStage();
     } catch (erreur) {
-        if (erreur.statut === 404) return null;
+        if (erreur.statut === 404) { messageSansStage = `${erreur.message}.`; return null; }
         throw erreur;
     }
 }
@@ -312,7 +312,7 @@ function carteEncadrant(p) {
 function carteStage(s) {
     if (!s) {
         return carteAccent('Mon stage', 'blue',
-            el('p', { class: 'text-secondary' }, 'Vous n\'avez pas encore saisi de stage.'),
+            el('p', { class: 'text-secondary' }, messageSansStage),
             el('a', { class: 'btn btn-primary', href: '#stage' }, 'Saisir mon stage'));
     }
     const prochaine = s.etapes.find((e) => !e.validee);
@@ -366,7 +366,7 @@ async function afficherAccueil() {
                     el('h1', { class: 'h2' }, `Bienvenue, ${profil.nomComplet}`),
                     el('p', {}, [profil.matricule, profil.filiere, profil.niveau].filter(Boolean).join(' · ')))),
             el('a', { class: 'btn btn-light fw-bold text-primary', href: '#stage' }, s ? 'Voir mon stage' : 'Saisir mon stage')),
-        kpis,
+        ...(kpis ? [kpis] : []),
         el('div', { class: 'row row-cols-1 row-cols-lg-2 g-4' }, cartes.map((c) => el('div', { class: 'col' }, c))));
 }
 
